@@ -17,14 +17,14 @@ Unified repository containing all **Kurzgesagt Bloodshot Video Pipeline** Antigr
 
 Share this repository URL in any Antigravity chat and tell the agent:
 
-> *"Clone `<YOUR_GITHUB_REPO_URL>` and run `./scripts/install-remote.sh` (or save every skill in `skills/` using `save_skill`)."*
+> *"Clone `https://github.com/pranavvairagi83-create/kurzgesagt-skills.git` and run `./scripts/install-remote.sh` (or save every skill in `skills/` using `save_skill`)."*
 
 Any future skills added under `skills/` are automatically picked up by both installers.
 
 ## 2. Install Globally on Your MacBook
 
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
+git clone https://github.com/pranavvairagi83-create/kurzgesagt-skills.git
 cd kurzgesagt-skills
 chmod +x scripts/install-mac.sh
 ./scripts/install-mac.sh
