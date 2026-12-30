@@ -1,24 +1,28 @@
 ---
 name: real-world-ref-scout
-description: Global skill that gathers real-world visual references and verified dimensions for any object, character, vehicle, garment, prop, or environment before image generation. Outputs a structured Visual Spec Sheet so generated assets match real-world silhouettes, parts, and proportions regardless of topic or art style.
+description: Global skill that maintains ONE single shared real-world reference image repository on Google Drive (Antigravity_Refs/01_refs/) across all chats and projects. Reuses existing images, prevents overwrites by incrementing numbers, and indexes verified real-world dimensions in ref_index.md.
 ---
 
-# Universal Real-World Reference Scout
+# Universal Real-World Reference Scout (Google Drive Global Repo)
 
-Before calling any image or video generator, ground every physical subject in real-world visual accuracy.
+Maintain **one permanent, shared cloud folder** on Google Drive across every chat and project:
+`Google Drive/Antigravity_Refs/01_refs/` *(Folder ID: `<REFS_FOLDER_ID>`)*
 
 ## Workflow
-1. **Audit Subjects:** List every physical entity in the scene (characters, props, vehicles, architecture, foliage, tools, signage).
-2. **Gather Reference:**
-   - If the user supplies local reference images or turnaround sheets, inspect them directly and lock to those details.
-   - Otherwise, search for real-world photographs and standard dimensions of each subject from the requested camera angle.
-3. **Build the Visual Spec Sheet:**
-   - **Silhouette & Proportions:** Aspect ratios, height-to-width balance, posture, and scale relative to adjacent anchors (e.g., human height vs. doorway, prop size vs. hand/head).
-   - **Structural Components:** Exact visible parts, joints, seams, trims, fasteners, or architectural features.
-   - **Color Blocking & Materials:** Primary/secondary/accent colors, surface finish (matte, brushed metal, woven fabric, glass, wood, stone), and natural light response.
-   - **Angle & Framing:** Camera perspective (eye-level, low-angle, isometric, 3/4 view, wide, close-up).
-4. **Handoff:** Pass the Visual Spec Sheet cleanly to the active style skill without letting stylization distort the real-world silhouette or proportions.
+1. **Audit Subjects:** List every physical entity required in the current scene or script (characters, animals, vehicles, props, trees/foliage, architecture, tools, garments).
+2. **Check the Shared Drive Repo First (Never Start From Scratch):**
+   - List files in `Google Drive/Antigravity_Refs/01_refs/` and read `ref_index.md`.
+   - If a suitable reference already exists (e.g., `train_01.png`), **reuse it** instead of downloading a duplicate.
+   - If a new angle/type is needed, **increment the number** (`train_02.png`, `train_03.png`)—never overwrite an existing file.
+3. **Acquire & Upload Missing Images:**
+   - Upload user-supplied images or fetched real-world reference photos directly to `Google Drive/Antigravity_Refs/01_refs/`.
+   - **Strict Naming Rule:** `<subject_type>_<nn>.<ext>` (objective category only—no project or story names).
+4. **Update `Google Drive/Antigravity_Refs/01_refs/ref_index.md`:**
+   | Saved File | Subject | Verified Real-World Dimensions / Ratio | Angle / Framing | Key Structural Details |
+   | :--- | :--- | :--- | :--- | :--- |
+5. **Handoff:** Pass only the relevant Google Drive file references/links from `Antigravity_Refs/01_refs/` to `ref-to-kurzgesagt`.
 
 ## Guardrails
-- Never invent or hallucinate structural parts that were not verified.
-- Keep *what the object is* (real-world geometry and scale) separate from *how it is rendered* (art style).
+- Store **all** reference images on Google Drive—never rely on local-only `~/` folders or create a new empty `01_refs/` per chat.
+- Store **actual image files**, not text-only prompts.
+- Keep filenames strictly project-agnostic so every future project can reuse them.
