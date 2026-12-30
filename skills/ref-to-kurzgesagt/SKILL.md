@@ -1,21 +1,29 @@
 ---
 name: ref-to-kurzgesagt
-description: Converts any real-world reference image or object into a Kurzgesagt-style flat vector element or scene while preserving exact silhouettes and proportions.
+description: Reads actual saved reference images from the shared Google Drive repo (Antigravity_Refs/01_refs/), converts each into a Kurzgesagt-style lineless flat vector image asset, and uploads them into an isolated project-specific Drive folder (Antigravity_Projects/<active_project>/02_converted_assets/). Never accesses assets from other projects.
 ---
-# Ref-to-Kurzgesagt Converter
 
-Convert real-world references (landscapes, architecture, transit, furniture, objects, or people) into cohesive, lineless flat vector illustrations.
+# Ref-to-Kurzgesagt Asset Converter (Google Drive, Project-Isolated)
 
-## Conversion Rules
-1. **Lock Real-World Structure:** Keep the exact silhouette, angle, key parts, and proportions from the reference. Do not distort anatomy or swap architectural layouts.
-2. **Simplify to Vector Shapes:** Replace photographic textures, grain, and complex wrinkles with clean rounded rectangles, smooth curves, and flat color planes. Zero black outlines.
-3. **Adaptive High-Contrast Color:**
-   - **Environments:** Use layered atmospheric gradients (sky/mist/hills) with vibrant, clean daylight or sunset tones matching the scene.
-   - **Isolated Props & Characters:** Anchor on deep navy/indigo (`#0B1026`–`#1A1446`) with soft edge glows and subtle sparkles/bloom where helpful.
-4. **Lighting & Depth:** Use minimal linear/radial gradients for volume—no harsh shadows or 3D shading. Separate foreground, midground, and background clearly.
+Convert real-world images from the shared Drive repo (`Google Drive/Antigravity_Refs/01_refs/`) into story-specific styled assets uploaded exclusively to **the currently active project's Drive folder**:
+`Google Drive/Antigravity_Projects/<active_project>/02_converted_assets/`
 
-## Output Format
-- **Subject Type:** Environment, Prop, or Character
-- **Palette:** 4–5 hex codes adapted to the reference
-- **Image Prompt:** Concise prompt specifying `lineless flat vector illustration in the style of Kurzgesagt`, exact reference subject/angle, simplified color blocks, and soft glow/depth.
-- **Negative Prompt:** `black outlines, photorealism, gritty textures, 3D rendering, muddy colors, distorted proportions`.
+## Strict Project Isolation Rule
+- Always lock to the single `<active_project>` folder name for the current chat/task (if none is specified, ask the user for the project name before creating or writing files).
+- **Read/Write Boundary:** Only read styled assets from and upload new assets into `Google Drive/Antigravity_Projects/<active_project>/02_converted_assets/`.
+- **Zero Cross-Project Leakage:** Never search, read, copy, or reference character sheets, props, locations, or `asset_manifest.md` from any other project folder in `Antigravity_Projects/` (e.g., if working on `project_a`, never touch `project_b` or `project_c`).
+
+## Drive Folder & Story-Labeling Rules
+```text
+Google Drive/Antigravity_Projects/<active_project>/02_converted_assets/
+├── asset_manifest.md
+├── characters/
+│   ├── <character_name>_1.png
+│   ├── <character_name>_2.png
+│   ├── <character_name>_3.png
+│   └── <character_name>_4.png
+├── locations/
+│   └── <location_name>_1.png
+└── props/
+    └── <prop_name>_1.png
+```
